@@ -229,7 +229,7 @@ describe 'freeradius' do
           is_expected.to contain_user('radiusd')
             .with_name('radiusd')
             .with(
-              'groups'  => 'wbpriv',
+              'groups' => 'wbpriv',
             )
         end
       end
@@ -266,7 +266,7 @@ describe 'freeradius' do
           is_expected.to contain_file(name)
             .with_path(path)
             .with(
-              'mode'    => '0750',
+              'mode' => '0750',
               'owner' => 'radiusd',
               'group' => 'radiusd',
             )
@@ -532,6 +532,16 @@ describe 'freeradius' do
       end
 
       context 'with syslog' do
+        # saz/rsyslog (<= 5.0.0) still reads legacy facts ($::osfamily, $::operatingsystem*),
+        # which rspec-puppet-facts no longer provides
+        let(:facts) do
+          super().merge(
+            osfamily: os_facts[:os]['family'],
+            operatingsystem: os_facts[:os]['name'],
+            operatingsystemmajrelease: os_facts[:os]['release']['major'],
+          )
+        end
+
         let(:params) do
           super().merge(
             'syslog' => true,
@@ -546,7 +556,7 @@ describe 'freeradius' do
         end
       end
 
-      case os_facts[:osfamily]
+      case os_facts[:os]['family']
       when 'Redhat'
         it do
           is_expected.to contain_exec('delete-radius-rpmnew')

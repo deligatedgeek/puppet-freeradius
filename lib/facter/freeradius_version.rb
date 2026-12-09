@@ -3,7 +3,7 @@ module Facter::Util::FreeradiusVersion
   class << self
     def version_string
       # Set path to binary for our platform
-      dist = Facter.value(:osfamily)
+      dist = Facter.value('os.family')
       binary = case dist
                when %r{RedHat}
                  'radiusd'
