@@ -533,7 +533,8 @@ describe 'freeradius' do
 
       context 'with syslog' do
         # saz/rsyslog (<= 5.0.0) still reads legacy facts ($::osfamily, $::operatingsystem*),
-        # which rspec-puppet-facts no longer provides
+        # which rspec-puppet-facts no longer provides.
+        # TODO: remove once saz/rsyslog is replaced with puppet/rsyslog (#273).
         let(:facts) do
           super().merge(
             osfamily: os_facts[:os]['family'],
