@@ -14,7 +14,7 @@ describe 'freeradius::radsniff' do
       end
 
       let(:pre_condition) do
-        precondition = case os_facts[:osfamily]
+        precondition = case os_facts[:os]['family']
                        when 'RedHat'
                          'class freeradius::params {
                              $fr_basepath = "/etc/raddb"
@@ -41,7 +41,7 @@ describe 'freeradius::radsniff' do
         super().push(precondition)
       end
 
-      if os_facts[:osfamily].match? %r{^RedHat|Debian$}
+      if os_facts[:os]['family'].match? %r{^RedHat|Debian$}
         it do
           is_expected.to contain_service('radsniff')
             .with_ensure('running')
@@ -49,7 +49,7 @@ describe 'freeradius::radsniff' do
         end
       end
 
-      case os_facts[:osfamily]
+      case os_facts[:os]['family']
       when 'RedHat'
         it do
           is_expected.to contain_file('freeradius radsniff envfile')
@@ -97,7 +97,7 @@ describe 'freeradius::radsniff' do
           )
         end
 
-        unless os_facts[:osfamily].match? %r{^RedHat|Debian$}
+        unless os_facts[:os]['family'].match? %r{^RedHat|Debian$}
           it do
             is_expected.to contain_service('radsniff')
               .with_ensure('running')
